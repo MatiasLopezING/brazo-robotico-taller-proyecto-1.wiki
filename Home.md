@@ -47,9 +47,10 @@ convertidor. Está documentada en [ADR-001](ADR-001-transmision-por-engranajes) 
 | Transmisión | engranajes rectos PETG, módulo 1,5 mm; 3 piezas distintas (20, 30 y 60 dientes) |
 | Articulación crítica | hombro: 7,97 kg·cm con FS 2, de 9,52 disponibles → 19 % de margen |
 | Alimentación | riel de +5 V de una fuente ATX, sin convertidor |
-| Corriente | 4,71 A en régimen; 6,22 A de pico con arranque escalonado |
+| Corriente | 4,74 A en régimen; 6,25 A de pico con arranque escalonado |
 | Protección | fusible de 8 A retardado, capacitor de bus de 2200 µF, cable de 1,5 mm² |
 | Control | 3 ejes analógicos directos; la muñeca la calcula el firmware |
+| Pinza | dedos pivotantes con mordaza en V de 120°; toma de 50 a 65 mm |
 
 ## Por dónde seguir
 
@@ -59,6 +60,7 @@ convertidor. Está documentada en [ADR-001](ADR-001-transmision-por-engranajes) 
   resuelve, qué cuesta y cómo verifican los dientes.
 - **[Alimentación](Alimentacion)** — consumo real, arranque escalonado, cable, capacitor y fusible.
 - **[Esquemático y pines](Esquematico-y-pines)** — el plano, el mapa de pines y el conexionado.
+- **[La pinza](Pinza)** — forma de la mordaza, geometría y por qué copiar el vaso no conviene.
 - **[Firmware y control](Firmware-y-control)** — las cuatro capas, la máquina de estados y los
   requerimientos que el cálculo mecánico le impone al software.
 - **[Materiales](Materiales)** — la lista de materiales y de dónde sale cada valor.
@@ -75,6 +77,7 @@ cuaderno o al informe de donde sale.
 |---|---|
 | [`Dimensionamiento_brazo.ipynb`](https://github.com/MatiasLopezING/brazo-robotico-taller-proyecto-1/blob/main/Dimensionamiento_brazo.ipynb) | geometría, pares, transmisión, pinza, vuelco |
 | [`Alimentacion_brazo.ipynb`](https://github.com/MatiasLopezING/brazo-robotico-taller-proyecto-1/blob/main/Alimentacion_brazo.ipynb) | consumo, fuente, cable, capacitor, fusible |
+| [`Pinza_brazo.ipynb`](https://github.com/MatiasLopezING/brazo-robotico-taller-proyecto-1/blob/main/Pinza_brazo.ipynb) | forma de mordaza, geometría y verificación de la pinza |
 | [`diseño_esquemático.ipynb`](https://github.com/MatiasLopezING/brazo-robotico-taller-proyecto-1/blob/main/dise%C3%B1o_esquem%C3%A1tico.ipynb) | criterio del esquemático y asignación de pines |
 | [`Firmware_Control_bajo_nivel.ipynb`](https://github.com/MatiasLopezING/brazo-robotico-taller-proyecto-1/blob/main/Firmware_Control_bajo_nivel.ipynb) | ADC, zona muerta, `sapi_servo`, tiempos |
 | [`Diseño_de_SW.ipynb`](https://github.com/MatiasLopezING/brazo-robotico-taller-proyecto-1/blob/main/Dise%C3%B1o_de_SW.ipynb) | arquitectura en capas del firmware |

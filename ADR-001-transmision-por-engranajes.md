@@ -163,3 +163,4 @@ es el ensayo n.º 1 de la lista de [Estado y pendientes](Estado-y-pendientes).
 |---|---|---|
 | 2026-09-28 | Creación | Matias Lopez |
 | 2026-10-02 | Se confirma el reparto 20:60 / 20:30 / 30:20 / 60:30 tras fijar la geometría | Matias Lopez |
+| 2026-10-17 | La fila de la pinza de la tabla de decisión queda superada por [ADR-008](ADR-008-pinza-con-mordaza-en-v): 0,92 kg·cm y 417 % de margen. El resto no cambia | Matias Lopez |

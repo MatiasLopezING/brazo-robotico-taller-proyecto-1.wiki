@@ -150,3 +150,4 @@ fusible— no cambia.
 |---|---|---|
 | 2026-09-28 | Creación | Matias Lopez |
 | 2026-10-03 | Se corrige el riel indicado en el esquemático de +6 V a +5 V | Ariana Ariza |
+| 2026-10-17 | [ADR-008](ADR-008-pinza-con-mordaza-en-v) sube el consumo de la pinza: régimen 4,74 A y pico 6,25 A en vez de 4,71 y 6,22. No cambia la decisión ni el fusible | Matias Lopez |

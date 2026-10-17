@@ -18,6 +18,7 @@ y se escribe uno nuevo que la reemplaza, con referencia cruzada entre los dos.
 | [005](ADR-005-joystick-como-velocidad) | Mapear el joystick a velocidad y no a posición absoluta | Aceptada | 2026-10-02 | firmware |
 | [006](ADR-006-fuente-como-lastre-de-la-base) | Usar la fuente de computadora como lastre de la base | Aceptada | 2026-09-28 | mecánica, montaje |
 | [007](ADR-007-pines-segun-sapi-servo) | Asignar los pines al mapa nativo de `sapi_servo` | Aceptada | 2026-10-03 | esquemático, firmware, circuito impreso |
+| [008](ADR-008-pinza-con-mordaza-en-v) | Pinza de dedos pivotantes con mordaza en V de 120° | Aceptada | 2026-10-17 | pinza, firmware, materiales |
 
 ## Cómo se relacionan
 
@@ -37,6 +38,9 @@ ADR-004  muñeca asistida
    └── acompaña ──► ADR-005  joystick como velocidad
 
 ADR-007  pines según sapi_servo  ──► condiciona el rutado del circuito impreso
+
+ADR-008  pinza con mordaza en V
+   └── corrige ───► el par y la corriente de la pinza de ADR-001 y ADR-002
 ```
 
 ## Formato
@@ -47,5 +51,7 @@ futuras y referencias. Las opciones descartadas se escriben en su mejor versión
 paja, y **todo número tiene origen**: una hoja de datos con modelo, una medición con su método, o un
 cálculo con su fórmula.
 
-> Estos mismos archivos pueden vivir en `adr/ADR-NNN-titulo-corto.md` dentro del repositorio, que es
-> donde la cátedra los espera para la entrega final.
+Un ADR es una **foto fechada**: deja escritas las cifras que se tenían el día de la decisión. Si
+un cálculo posterior las corrige, el ADR no se reescribe —se anota en su Historial y el número
+vigente queda en las páginas de diseño, que sí se mantienen al día. Eso ya pasó una vez: ADR-008
+corrigió el par de la pinza que ADR-001 y ADR-002 daban por bueno.

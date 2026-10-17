@@ -15,9 +15,12 @@ está fijado por los cálculos, de modo que la elección del modelo comercial no
 | Fuente de alimentación | Noga ATX-500 P4 | fuente ATX; se usa solo el riel de +5 V | caja ATX estándar | 1 | [ADR-002](ADR-002-riel-de-5v-sin-convertidor) y [ADR-006](ADR-006-fuente-como-lastre-de-la-base) |
 | Engranajes rectos impresos | — | módulo 1,5 mm, ancho 12 mm, PETG; 20, 30 y 60 dientes | impresión 3D | 3 piezas distintas | [ADR-001](ADR-001-transmision-por-engranajes); el módulo sale de la verificación de Lewis |
 | Capacitor electrolítico | — | 2200 µF, 16 V | radial | 1 | `C = I·Δt/ΔV` → 1500 µF, al valor comercial superior |
-| Fusible y portafusible | — | 8 A, acción retardada | cartucho 5 × 20 mm | 1 | por encima del pico de 6,22 A y por debajo de lo que tolera el cable |
-| Cable de potencia | — | sección 1,5 mm² | unipolar flexible | 2 m | caída ≤ 3 % a 4,71 A |
+| Fusible y portafusible | — | 8 A, acción retardada | cartucho 5 × 20 mm | 1 | por encima del pico de 6,25 A y por debajo de lo que tolera el cable |
+| Cable de potencia | — | sección 1,5 mm² | unipolar flexible | 2 m | caída ≤ 3 % a 4,74 A |
 | Rodamientos y ejes | — | dos rodamientos y un eje por articulación transmitida | montaje sobre la estructura | 4 juegos | requerimiento de montaje: el brazo no cuelga del eje del servomotor |
+| Dedos y sectores de la pinza | — | PETG; sectores de módulo 1,5 mm y 30 dientes | impresión 3D | 4 piezas | [ADR-008](ADR-008-pinza-con-mordaza-en-v) |
+| Pastillas de agarre | — | TPU, 12 × 15 × 2 mm | lámina pegada a la mordaza | 4 | suben μ de 0,30 a 0,60 y acotan la presión |
+| Ejes de la pinza | — | acero M4, 22 mm | con arandela y tope | 2 | alto de mordaza + soporte + tope |
 
 ## Lo que la lista todavía no incluye
 

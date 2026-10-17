@@ -8,6 +8,7 @@
 - [Transmisión por engranajes](Transmision-por-engranajes)
 - [Alimentación](Alimentacion)
 - [Esquemático y pines](Esquematico-y-pines)
+- [La pinza](Pinza)
 - [Firmware y control](Firmware-y-control)
 
 **Proyecto**
@@ -25,3 +26,4 @@
 - [ADR-005 · Joystick como velocidad](ADR-005-joystick-como-velocidad)
 - [ADR-006 · La fuente como lastre](ADR-006-fuente-como-lastre-de-la-base)
 - [ADR-007 · Pines según sapi_servo](ADR-007-pines-segun-sapi-servo)
+- [ADR-008 · Pinza con mordaza en V](ADR-008-pinza-con-mordaza-en-v)

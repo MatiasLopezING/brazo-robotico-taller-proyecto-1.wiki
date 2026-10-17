@@ -13,7 +13,7 @@ servomotores y la placa se alimentan de la misma tensión.
 
 | Rama | Consumo | Qué alimenta |
 |---|---|---|
-| Potencia | 4,71 A en régimen | los cinco servomotores |
+| Potencia | 4,74 A en régimen | los cinco servomotores |
 | Lógica | ~0,35 A | la EDU-CIAA-NXP, los joysticks y margen para agregados |
 
 Detalle de la rama de lógica:
@@ -69,8 +69,8 @@ porque el cálculo mecánico dice qué par entrega cada uno. A 4,89 V, `I_vacío
 | Hombro | 3,99 kg·cm | 42 % | 1,16 A |
 | Codo | 3,95 kg·cm | 41 % | 1,16 A |
 | Muñeca | 2,42 kg·cm | 25 % | 0,91 A |
-| Pinza | 0,72 kg·cm | 8 % | 0,64 A |
-| **Suma** | | | **4,71 A** (23,6 W) |
+| Pinza | 0,92 kg·cm | 10 % | 0,68 A |
+| **Suma** | | | **4,74 A** (23,7 W) |
 
 Dos observaciones:
 
@@ -95,8 +95,8 @@ brazo perdería fuerza justo cuando más la necesita.
 
 | Condición | Corriente | Caída | V en el servo | Par disponible |
 |---|---|---|---|---|
-| Régimen | 4,71 A | 0,11 V | 4,89 V | 9,52 kg·cm |
-| Arranque escalonado | 6,22 A | 0,14 V | 4,86 V | 9,47 kg·cm |
+| Régimen | 4,74 A | 0,11 V | 4,89 V | 9,52 kg·cm |
+| Arranque escalonado | 6,25 A | 0,15 V | 4,85 V | 9,47 kg·cm |
 | Los cinco juntos | 10,19 A | 0,24 V | 4,76 V | 9,35 kg·cm |
 
 **Ni en el peor caso el pico compromete el brazo**: con los cinco arrancando juntos el par disponible
@@ -150,8 +150,8 @@ que el cable no deja pasar rápido.
 | Ítem | Valor adoptado |
 |---|---|
 | Fuente | ATX de computadora, riel de +5 V (Noga ATX-500 P4) |
-| Corriente en régimen | 4,71 A |
-| Pico de arranque | 6,22 A, con el escalonado del firmware |
+| Corriente en régimen | 4,74 A |
+| Pico de arranque | 6,25 A, con el escalonado del firmware |
 | Capacitor de bus | 2200 µF |
 | Cable de potencia | 1,5 mm² (AWG 16) |
 | Fusible | 8 A retardado |

@@ -65,7 +65,7 @@ verifica.
 | **Hombro** | **20:60** | **11,96 kg·cm** | **3,99** | **7,97** | **9,52** | **19 %** | **60°** |
 | Codo | 20:30 | 5,92 kg·cm | 3,95 | 7,89 | 9,52 | 21 % | 120° |
 | Muñeca | 30:20 | 1,62 kg·cm | 2,42 | 4,85 | 9,52 | 96 % | 270° |
-| Pinza | directa | — | 0,72 | 1,44 | 9,52 | 561 % | 180° |
+| Pinza | directa | — | 0,92 | 1,84 | 9,52 | 417 % | 62° |
 
 **El hombro vuelve a cerrar.** El par que debe entregar su servomotor baja de 11,96 a 3,99 kg·cm;
 con el factor de seguridad son 7,97 contra los 9,52 disponibles. El brazo de 32,5 cm es viable sin

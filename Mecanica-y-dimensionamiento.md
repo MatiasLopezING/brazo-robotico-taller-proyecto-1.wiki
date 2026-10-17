@@ -138,17 +138,21 @@ magnitud por debajo del hombro. Esa holgura es la que después se gasta en recor
 ## 5. La pinza
 
 Es el único servomotor que no se dimensiona por par gravitatorio sino por **fuerza de agarre**. El
-recipiente se sostiene por rozamiento, de modo que `n·μ·N ≥ m·g`.
+recipiente se sostiene por rozamiento en las cuatro líneas de contacto de las dos mordazas en V, de
+modo que `4·μ·N ≥ m·g`.
 
-Con `μ = 0,30` —valor conservador para plástico liso sobre plástico liso—, dos dedos y un brazo de
-palanca de 30 mm, la fuerza normal por dedo es de 2,37 N y el par en el servomotor de
-**0,72 kg·cm**: menos del 16 % de lo que puede dar, aun con el factor de seguridad aplicado. Va con
-transmisión directa.
+Con `μ = 0,30` —valor conservador para plástico liso sobre plástico liso— y el brazo de palanca de
+22 mm que sale de la geometría, el par en el servomotor es de **0,92 kg·cm**, o 1,84 con el factor
+de seguridad: un 417 % de margen. Va con transmisión directa.
 
-Eso tiene una consecuencia práctica: **el límite de la pinza no es el par del servomotor sino la
-rigidez de los dedos**. Apretar con 2,4 N una pared de plástico fino la deforma antes de que el
-servomotor llegue a su límite, y por eso el ensayo de la pinza se hace con el recipiente definitivo
-y no con una pesa.
+La consecuencia práctica resultó la opuesta a la esperada: **el servomotor puede apretar diez veces
+más de lo necesario**, de modo que la pinza no corre riesgo de que se le caiga el vaso sino de
+abollarlo. El límite lo tiene que poner el firmware con un tope de ángulo de cierre, no el par
+disponible.
+
+El diseño completo —por qué una V y no una mordaza que copie el vaso, la geometría y las cuatro
+restricciones que la fijan— está en [La pinza](Pinza) y en
+[ADR-008](ADR-008-pinza-con-mordaza-en-v).
 
 ## 6. Por qué 12 cm
 

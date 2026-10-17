@@ -112,10 +112,12 @@ cumple, el dimensionamiento del brazo deja de ser válido.
 |---|---|---|
 | Límite de aceleración lineal | **0,98 m/s²** en cualquier tramo | criterio del 10 % para despreciar el término dinámico ([mecánica](Mecanica-y-dimensionamiento), §3) |
 | Límite de velocidad angular de la base | **1,74 rad/s** (~100 °/s) | la aceleración centrípeta que la muñeca no puede corregir |
-| Arranque escalonado | **150 ms** entre ejes | baja el pico de corriente de 10,2 A a 6,22 A ([alimentación](Alimentacion), §4) |
+| Arranque escalonado | **150 ms** entre ejes | baja el pico de corriente de 10,2 A a 6,25 A ([alimentación](Alimentacion), §4) |
 | Tope de giro de la base | una vuelta por sentido | con 360° de barrido el cableado que sube se tensa |
 | Trabajo en ángulos de articulación | la conversión a pulso se hace en la capa más baja | la transmisión invierte el sentido de giro y cambia la escala ([transmisión](Transmision-por-engranajes), §5) |
 | Límites mecánicos por articulación | 360° base, 60° hombro, 120° codo, 270° muñeca | el reparto de dientes de la transmisión |
+| Tope de ángulo de cierre de la pinza | a calibrar con el vaso definitivo | el servomotor puede apretar 10 veces de más y abollar la pared ([pinza](Pinza), §5) |
+| Pinza abierta al arrancar | posición de reposo | si arranca cerrada, el primer movimiento es contra el vaso |
 
 ## 7. Lo que falta definir
 

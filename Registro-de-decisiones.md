@@ -19,6 +19,8 @@ y se escribe uno nuevo que la reemplaza, con referencia cruzada entre los dos.
 | [006](ADR-006-fuente-como-lastre-de-la-base) | Usar la fuente de computadora como lastre de la base | Aceptada | 2026-09-28 | mecánica, montaje |
 | [007](ADR-007-pines-segun-sapi-servo) | Asignar los pines al mapa nativo de `sapi_servo` | Aceptada | 2026-10-03 | esquemático, firmware, circuito impreso |
 | [008](ADR-008-pinza-con-mordaza-en-v) | Pinza de dedos pivotantes con mordaza en V de 120° | Aceptada | 2026-10-17 | pinza, firmware, materiales |
+| [009](ADR-009-base-reducida-con-lastre) | Reducir la caja base al mínimo y completar el vuelco con lastre | Aceptada | 2026-10-17 | mecánica, materiales, espacio de trabajo |
+| [010](ADR-010-ventanas-de-recorrido) | Ubicación de las ventanas de recorrido del hombro y del codo | Aceptada | 2026-10-17 | mecánica, firmware, montaje |
 
 ## Cómo se relacionan
 
@@ -40,7 +42,16 @@ ADR-004  muñeca asistida
 ADR-007  pines según sapi_servo  ──► condiciona el rutado del circuito impreso
 
 ADR-008  pinza con mordaza en V
-   └── corrige ───► el par y la corriente de la pinza de ADR-001 y ADR-002
+   ├── corrige ───► el par y la corriente de la pinza de ADR-001 y ADR-002
+   └── fija ──────► la altura de agarre que usan ADR-009 y ADR-010
+
+ADR-009  base reducida con lastre
+   ├── refina ────► ADR-006: la fuente sigue siendo el lastre, pero la caja se achica
+   └── habilita ──► el espacio de trabajo de ADR-010
+
+ADR-010  ventanas de recorrido
+   ├── ubica ─────► los 60° y 120° que ADR-001 dejó como cantidades
+   └── corrige ───► la justificación de los 200 mm de ADR-003
 ```
 
 ## Formato

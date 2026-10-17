@@ -9,6 +9,7 @@
 - [Alimentación](Alimentacion)
 - [Esquemático y pines](Esquematico-y-pines)
 - [La pinza](Pinza)
+- [Cinemática directa](Cinematica)
 - [Firmware y control](Firmware-y-control)
 
 **Proyecto**
@@ -27,3 +28,5 @@
 - [ADR-006 · La fuente como lastre](ADR-006-fuente-como-lastre-de-la-base)
 - [ADR-007 · Pines según sapi_servo](ADR-007-pines-segun-sapi-servo)
 - [ADR-008 · Pinza con mordaza en V](ADR-008-pinza-con-mordaza-en-v)
+- [ADR-009 · Base reducida con lastre](ADR-009-base-reducida-con-lastre)
+- [ADR-010 · Ventanas de recorrido](ADR-010-ventanas-de-recorrido)

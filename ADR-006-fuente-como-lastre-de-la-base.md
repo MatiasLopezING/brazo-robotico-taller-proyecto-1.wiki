@@ -132,3 +132,4 @@ que agrega masa justo donde el radio es máximo y por lo tanto rinde más por gr
 | Fecha | Cambio | Autor |
 |---|---|---|
 | 2026-09-28 | Creación | Matias Lopez |
+| 2026-10-17 | [ADR-009](ADR-009-base-reducida-con-lastre) mantiene la decisión —la fuente es el lastre— pero reduce la caja de 250 × 250 a 164 × 154 mm y agrega chapa de acero, porque con el vaso en la mesa la caja grande tapa el espacio de trabajo | Matias Lopez |

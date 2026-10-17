@@ -180,16 +180,21 @@ interviene: multiplica el par entre el servomotor y la articulación, pero el mo
 ejerce sobre la mesa depende de los pesos y sus distancias, no de cómo se los sostenga. El criterio
 es `m_base · R_base ≥ FS · τ_hombro`, con FS 1,5.
 
-| Lado de la caja | Radio | Masa mínima |
-|---|---|---|
-| 14 cm | 7,0 cm | 2,56 kg |
-| 20 cm | 10,0 cm | 1,79 kg |
-| **25 cm** | **12,5 cm** | **1,44 kg** |
-| 30 cm | 15,0 cm | 1,20 kg |
+| Radio de la base | Masa mínima |
+|---|---|
+| 7,0 cm | 2,56 kg |
+| **7,7 cm** | **2,33 kg** |
+| 10,0 cm | 1,79 kg |
+| 12,5 cm | 1,44 kg |
 
-Hacen falta casi 1,8 kg de lastre en un radio de 10 cm, más que todo el resto del brazo junto. La
-salida adoptada es que ese lastre **ya está comprado**: la fuente de computadora va dentro de una
-caja impresa que hace de base. Ver [ADR-006](ADR-006-fuente-como-lastre-de-la-base).
+El lastre **ya está comprado**: la fuente de computadora va dentro de una caja impresa que hace de
+base ([ADR-006](ADR-006-fuente-como-lastre-de-la-base)).
+
+La primera versión resolvía el criterio **subiendo el radio**, con una caja de 25 × 25 cm. Eso
+quedó descartado al calcular la cinemática: con el vaso apoyado en la mesa, **la caja es un
+obstáculo**, y una de 25 cm tapa casi todo el espacio de trabajo útil. La caja se redujo a lo justo
+para alojar la fuente —164 × 154 × 100 mm— y la masa que falta se agrega con una chapa de acero de
+6 mm en el piso. Ver [ADR-009](ADR-009-base-reducida-con-lastre).
 
 ## 8. Requerimientos de montaje que salen del cálculo
 

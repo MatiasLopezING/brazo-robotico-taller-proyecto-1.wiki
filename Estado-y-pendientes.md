@@ -43,6 +43,9 @@ quedan para cuando se disponga de los materiales, y son los que cierran la viabi
 | 8 | **Traslado con el recipiente cargado** a la velocidad adoptada | Verifica el criterio de aceleración de extremo a extremo. |
 | 9 | **Rozamiento entre la pastilla de TPU y el vaso**, inclinando hasta que desliza | Es el único número de la pinza adoptado de tabla, y del que depende toda su verificación. |
 | 10 | **Deformación de la pared al cerrar la pinza**, con el vaso definitivo | Define el tope de ángulo de cierre que va al firmware. |
+| 11 | **Cero de cada eje y curva ángulo–ancho de pulso**, al montar | Toda la cinemática está escrita en ángulos de articulación; sin esto no se puede comandar. |
+| 12 | **Ventana de recorrido real del hombro contra el tope mecánico** | Está elegida sobre el modelo; el tope fabricado tiene que coincidir. |
+| 13 | **Pesar la fuente y medir la caja terminada** | Define el espesor de la chapa de lastre y confirma el radio de esquina que hace de obstáculo. |
 
 ## 4. Modos de falla identificados
 
@@ -62,7 +65,7 @@ quedan para cuando se disponga de los materiales, y son los que cierran la viabi
 |---|---|---|
 | Barrido real del MG996R | 120° según la hoja de datos, o 180° según el proveedor | Define el reparto de dientes. Se mide con pulsos de 500 a 2500 µs y un transportador. |
 | Uso del cuarto eje analógico | sin asignar, o ajuste fino de la muñeca sobre el ángulo calculado | Depende de si el ensayo muestra un desvío residual en la vertical del recipiente. |
-| Masa de la fuente | según la unidad que se consiga | Define el lado mínimo de la caja-base que actúa como lastre. |
+| Masa de la fuente | según la unidad que se consiga | Define el espesor de la chapa de lastre: 6 mm con una fuente de 1,2 kg, 2 mm con una de 2,0 kg. |
 | Recipiente definitivo | según el vaso que se consiga | Debe pesar menos de 145 g con el líquido, y conviene que su diámetro exterior caiga entre 52 y 63 mm, que es la ventana cómoda de la pinza. |
 | Modelos comerciales de los componentes genéricos | según disponibilidad local | El valor eléctrico está fijado; solo resta elegir el modelo disponible. |
 
@@ -84,3 +87,7 @@ tienen que cerrarse antes del informe de avance 2. El seguimiento vive en
 | 8 | **No hay registro fotográfico** del avance, que el requerimiento 3.4 pide explícitamente. | grupo |
 | 9 | **El par y la corriente de la pinza cambian** respecto del Informe de Avance 1: 0,92 kg·cm en vez de 0,72 y 0,68 A en vez de 0,64, con el total en 4,74 A y el pico en 6,25. Hay que arrastrarlo a la Tabla 4, la Tabla 6 y el requerimiento 3.1.5 del Avance 2. | Matias |
 | 10 | **La sección 7 del cuaderno de dimensionamiento quedó superada** por `Pinza_brazo.ipynb`, y todavía dice 0,72 kg·cm con brazo de palanca de 30 mm. | Matias |
+| 11 | **La convención de ángulos del cuaderno de dimensionamiento es contradictoria**: dice que `q2`, `q3` y `q4` se miden desde la vertical, pero la fórmula de la muñeca solo cierra con ángulos relativos. Resuelto en [cinemática](Cinematica), §1; falta corregir la frase. | Matias |
+| 12 | **`Z0 = 9 cm` está mal definido** como «de la mesa al eje del hombro»: son 90 mm de pedestal **sobre la tapa de la caja**, y el hombro queda a 190 mm de la mesa. | Matias |
+| 13 | **«La caja levanta el hombro unos 12,5 cm»** confunde el radio de la caja con su altura. La altura la fija la fuente: unos 100 mm. | Matias |
+| 14 | **La justificación de los eslabones de 12 cm atribuye los 200 mm de separación a un recorrido radial** que el brazo no tiene: son 91 mm, y los 200 salen de girar la base. | Matias |

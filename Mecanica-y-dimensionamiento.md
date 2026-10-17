@@ -11,14 +11,19 @@ Cada longitud se mide **de un eje de giro al siguiente**, no de punta a punta de
 
 | Símbolo | Desde | Hasta | Valor |
 |---|---|---|---|
-| `Z0` | la mesa | el eje del hombro | 9 cm |
+| `Z0` | la tapa de la caja base | el eje del hombro | 9 cm |
 | `L1` | el eje del hombro | el eje del codo | 12 cm |
 | `L2` | el eje del codo | el eje de la muñeca | 12 cm |
 | `L3` | el eje de la muñeca | la punta de los dedos | 8,5 cm |
 
 El alcance es `L1 + L2 + L3 = 32,5 cm`, medido desde el eje de giro de la base hasta la punta de
 los dedos con el brazo estirado en horizontal. `Z0` no entra en el alcance porque es una altura:
-levanta el brazo sobre la mesa para que la pinza pueda bajar a tomar el recipiente sin chocar.
+levanta el brazo para que la pinza pueda bajar a tomar el recipiente sin chocar.
+
+> **`Z0` se mide desde la tapa de la caja, no desde la mesa.** El cuaderno de dimensionamiento lo
+> rotula «de la mesa al eje del hombro», y es una errata: la caja base va debajo y mide 100 mm de
+> alto, así que el eje del hombro queda a **190 mm de la mesa**. Ver
+> [cinemática](Cinematica#3-la-caja-de-altura-y-de-obstáculo).
 
 Las cinco articulaciones, con el nombre que usa el código:
 
@@ -30,8 +35,15 @@ Las cinco articulaciones, con el nombre que usa el código:
 | 4 | Muñeca | `q4` | orienta la pinza para que el recipiente quede derecho |
 | 5 | Pinza | `q5` | abre y cierra los dedos |
 
-`q2`, `q3` y `q4` se miden **desde la vertical**: 0° es el brazo parado hacia arriba y 90° es
-horizontal. Con esa convención el par gravitatorio queda como un seno limpio.
+`q2` se mide **desde la vertical**: 0° es el brazo parado hacia arriba y 90° es horizontal. `q3` y
+`q4` se miden **desde el eslabón anterior**, de modo que los ángulos absolutos respecto de la
+vertical —los que entran en el par gravitatorio, donde quedan como un seno limpio— son las sumas
+parciales `q2`, `q2+q3` y `q2+q3+q4`.
+
+> El cuaderno de dimensionamiento dice que los tres se miden desde la vertical, y es otra errata:
+> no cierra con su propia fórmula de la muñeca. La convención relativa es además la que impone la
+> tabla de [Denavit-Hartenberg](Denavit-Hartenberg#los-dos-cambios-de-variable). Ver
+> [cinemática](Cinematica#1-convención-de-ángulos).
 
 ## 2. La carga
 
@@ -145,10 +157,8 @@ Con `μ = 0,30` —valor conservador para plástico liso sobre plástico liso—
 22 mm que sale de la geometría, el par en el servomotor es de **0,92 kg·cm**, o 1,84 con el factor
 de seguridad: un 417 % de margen. Va con transmisión directa.
 
-La consecuencia práctica resultó la opuesta a la esperada: **el servomotor puede apretar diez veces
-más de lo necesario**, de modo que la pinza no corre riesgo de que se le caiga el vaso sino de
-abollarlo. El límite lo tiene que poner el firmware con un tope de ángulo de cierre, no el par
-disponible.
+La consecuencia práctica resultó la opuesta a la esperada: **el riesgo no es que se caiga el vaso
+sino que la pinza lo abolle**, y el límite lo tiene que poner el firmware.
 
 El diseño completo —por qué una V y no una mordaza que copie el vaso, la geometría y las cuatro
 restricciones que la fijan— está en [La pinza](Pinza) y en
@@ -193,8 +203,9 @@ base ([ADR-006](ADR-006-fuente-como-lastre-de-la-base)).
 La primera versión resolvía el criterio **subiendo el radio**, con una caja de 25 × 25 cm. Eso
 quedó descartado al calcular la cinemática: con el vaso apoyado en la mesa, **la caja es un
 obstáculo**, y una de 25 cm tapa casi todo el espacio de trabajo útil. La caja se redujo a lo justo
-para alojar la fuente —164 × 154 × 100 mm— y la masa que falta se agrega con una chapa de acero de
-6 mm en el piso. Ver [ADR-009](ADR-009-base-reducida-con-lastre).
+para alojar la fuente —164 × 154 × 100 mm— y la masa que falta se agrega con una chapa de acero
+atornillada al piso, cuyo espesor depende de lo que pese la fuente que se consiga. Ver
+[ADR-009](ADR-009-base-reducida-con-lastre).
 
 ## 8. Requerimientos de montaje que salen del cálculo
 

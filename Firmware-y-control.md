@@ -117,7 +117,7 @@ cumple, el dimensionamiento del brazo deja de ser válido.
 | Trabajo en ángulos de articulación | la conversión a pulso se hace en la capa más baja | la transmisión invierte el sentido de giro y cambia la escala ([transmisión](Transmision-por-engranajes), §5) |
 | Límites mecánicos por articulación | base 360°, hombro **50° a 110°**, codo **0° a 120°**, muñeca **−108° a +40°** | el reparto de dientes de la transmisión, ubicado en [ADR-010](ADR-010-ventanas-de-recorrido) |
 | Guarda contra la caja base | ningún punto del brazo con `z < 100 mm` puede tener `r < 112 mm` | los topes por eje **no alcanzan**: la muñeca entra en la caja con los dos ejes dentro de rango ([cinemática](Cinematica), §5) |
-| Convención de ángulos | `q2` desde la vertical; `q3` y `q4` desde el eslabón anterior | [cinemática](Cinematica), §1 |
+| Convención de ángulos | `q2` desde la vertical; `q3` y `q4` desde el eslabón anterior | [cinemática](Cinematica), §1; es la que impone la tabla de [Denavit-Hartenberg](Denavit-Hartenberg), que mide cada ángulo desde el eslabón anterior |
 | Tope de ángulo de cierre de la pinza | a calibrar con el vaso definitivo | el servomotor puede apretar 10 veces de más y abollar la pared ([pinza](Pinza), §5) |
 | Pinza abierta al arrancar | posición de reposo | si arranca cerrada, el primer movimiento es contra el vaso |
 

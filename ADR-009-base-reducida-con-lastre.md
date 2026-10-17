@@ -34,7 +34,7 @@ Cómo satisfacer el criterio de vuelco sin que la base se coma el espacio de tra
 - **Desventajas**: **31 mm de radio útil**. Como los dos puntos de la tarea se separan girando la
   base, ese recorrido radial funciona como margen de tolerancia para apoyar el vaso, y 31 mm es
   menos de lo que se puede garantizar apoyando un vaso a mano.
-- **Evidencia**: barrido de la sección 5 del cuaderno de cinemática.
+- **Evidencia**: barrido de la sección 6 del cuaderno de cinemática.
 - **Costo**: nulo.
 
 ### Opción B — Apoyar el vaso en plataformas a la altura de la tapa
@@ -123,7 +123,7 @@ pero conviene no apoyarse en el brazo durante la demostración.
   reducida deja menos lugar interior para el cableado y el fusible.
 - **Riesgos**:
   - *La fuente que se consiga pesa menos de lo previsto*. **Mitigación**: el espesor de la chapa se
-    define después de pesarla; la tabla de la sección 4 del cuaderno da el espesor para cada masa.
+    define después de pesarla; la tabla de la sección 5 del cuaderno da el espesor para cada masa.
   - *La caja reducida no entra el cableado, el capacitor y el portafusible*. **Mitigación**:
     verificarlo al modelar; si no entra, la salida es alargar la caja en la dirección larga, que es
     la que **no** fija el criterio de vuelco.
@@ -149,7 +149,9 @@ alcance.
 
 ## Referencias
 
-- `Cinematica_brazo.ipynb`, secciones 4 y 5.
+- `Cinematica_brazo.ipynb`, secciones 5 y 6.
+- [Cinemática por Denavit-Hartenberg](Denavit-Hartenberg) — verificación independiente de la
+  cadena sobre la que se mide el obstáculo.
 - `Dimensionamiento_brazo.ipynb`, sección 10 — el criterio de vuelco original.
 - Informe de Avance 1, requerimiento 3.3.8.
 

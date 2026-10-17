@@ -52,10 +52,10 @@ No hace falta Denavit-Hartenberg. Ese método existe para cadenas con ejes cruza
 donde la geometría a ojo se vuelve inmanejable; acá la estructura es paralela y perpendicular, la
 formulación geométrica es **exacta**, se audita a mano y el firmware la ejecuta sin librerías.
 
-Para descartar errores de signo o de convención, el cuaderno arma la misma cadena con **matrices
-homogéneas 4×4** y compara las dos formulaciones en 20 000 configuraciones al azar: la discrepancia
-máxima es de 1,4 · 10⁻¹³ mm. El [anexo](#anexo--el-mismo-brazo-por-denavit-hartenberg) repite la
-verificación con la tabla de Denavit-Hartenberg completa.
+Que no haga falta no es razón para no hacerlo: la cadena está armada igual con el método
+sistemático en **[Cinemática por Denavit-Hartenberg](Denavit-Hartenberg)**, que es la verificación
+más independiente de estas cuatro líneas —otra convención de ejes, otros ángulos, otro producto de
+matrices— y coincide en 2 · 10⁻¹³ mm sobre 20 000 configuraciones al azar.
 
 ### La pinza horizontal reduce el problema a dos eslabones
 
@@ -83,15 +83,13 @@ La altura de la caja la fija la fuente: una ATX en formato PS/2 mide 150 × 86 �
 la caja no puede medir menos de unos **100 mm** de alto.
 
 Reducir la caja es lo que recupera el espacio de trabajo, porque el obstáculo es su **radio de
-esquina**. El detalle de la decisión está en [ADR-009](ADR-009-base-reducida-con-lastre):
+esquina**. La decisión, con el criterio de vuelco y el lastre que hace falta para compensar el radio
+perdido, está en [ADR-009](ADR-009-base-reducida-con-lastre); de ahí la cinemática usa dos números:
 
 | | |
 |---|---|
-| Caja | 164 × 154 × 100 mm, paredes de 7 mm |
-| Radio de vuelco (la semidimensión menor, peor caso) | 77 mm |
-| Radio de esquina (el obstáculo) | 112 mm, contra 177 de la caja de 25 × 25 |
-| Masa necesaria con FS 1,5 | 2,33 kg |
-| Lastre | chapa de acero de 164 × 154 × 6 mm, ≈ 1,2 kg, sobre una fuente de 1,2 kg |
+| Radio de esquina de la caja: el obstáculo | **112 mm**, contra 177 de la caja de 25 × 25 |
+| Altura del hombro sobre la mesa | **190 mm**: 100 de caja + 90 de pedestal |
 
 ## 4. El espacio de trabajo real
 
@@ -112,9 +110,8 @@ El codo no cambia el resultado —probado de −45° a +30°, da lo mismo—, as
 120°**, con el cero en el codo estirado.
 
 La ventana del hombro sí, y hay dos cosas que compiten: cuanto más baja, más levanta el vaso;
-cuanto más alta, más radio cubre. Se adopta **50° a 110°**, que es el codo de la curva: el recorrido
-radial está a 5 mm del máximo y la alzada es 26 mm mayor que en el otro extremo. La justificación
-completa está en [ADR-010](ADR-010-ventanas-de-recorrido).
+cuanto más alta, más radio cubre. Se adopta **50° a 110°**, que es el codo de la curva. El criterio
+con el que se eligió está en [ADR-010](ADR-010-ventanas-de-recorrido).
 
 El salto de alzada entre 40° y 45° no es un error de cálculo: la pose que levanta alto necesita
 `α23 > q2`, y eso deja de ser compatible con `q3 ≥ 0` cuando el hombro arranca por encima de unos
@@ -208,76 +205,3 @@ de la muñeca en cada ciclo.
    caja y la mesa.
 5. **Pesar la fuente y medir la caja** una vez construida, para confirmar el criterio de vuelco con
    el lastre y el radio de esquina que hace de obstáculo.
-
-## Anexo · El mismo brazo por Denavit-Hartenberg
-
-El firmware no necesita este método, pero el cuaderno lo tiene hecho
-([`Cinematica_brazo.ipynb`](https://github.com/MatiasLopezING/brazo-robotico-taller-proyecto-1/blob/main/Cinematica_brazo.ipynb),
-Anexo A) por dos razones: es la **verificación más independiente** posible —otra convención de
-ejes, otros ángulos, otro producto de matrices— y es el **método estándar**, el que haría falta si
-se agregara un eje que rompiera la estructura paralela.
-
-### Los cuatro parámetros
-
-Dos eslabones consecutivos siempre se relacionan con cuatro números, si `z_i` se pone sobre el eje
-de giro siguiente y `x_i` sobre la normal común entre `z_(i-1)` y `z_i`:
-
-| Parámetro | Qué es | Sobre qué eje |
-|---|---|---|
-| `θ_i` | ángulo de `x_(i-1)` a `x_i` | giro sobre `z_(i-1)` — **la variable de la articulación** |
-| `d_i` | corrimiento del origen | traslación sobre `z_(i-1)` |
-| `a_i` | largo del eslabón | traslación sobre `x_i` |
-| `α_i` | torsión entre ejes de giro | giro sobre `x_i` |
-
-`A_i = Rot_z(θ_i) · T_z(d_i) · T_x(a_i) · Rot_x(α_i)`, y la cinemática directa es
-`T = A₁A₂A₃A₄`.
-
-### La tabla
-
-| i | Articulación | `θ_i` | `d_i` [mm] | `a_i` [mm] | `α_i` |
-|---|---|---|---|---|---|
-| 1 | base | `q1` | **190** | 0 | **−90°** |
-| 2 | hombro | **`q2 − 90°`** | 0 | **120** | 0 |
-| 3 | codo | `q3` | 0 | **120** | 0 |
-| 4 | muñeca | `q4` | 0 | **85** | 0 |
-
-Las tres últimas filas tienen `d = 0` y `α = 0` —ejes paralelos, sin corrimiento lateral— y lo único
-que queda de cada una es el largo del eslabón. **La tabla muestra sola el brazo plano** de §2. La
-única torsión del brazo es la de la primera fila, que convierte el eje vertical de la base en el eje
-horizontal del hombro.
-
-Dos cambios de variable, que son los que vale entender:
-
-- **`θ2 = q2 − 90°`**, porque el método mide desde `x1`, que queda horizontal, y acá `q2` se mide
-  desde la vertical. Son los mismos 90° siempre: una constante de la tabla, no otro criterio.
-- **`θ3 = q3` y `θ4 = q4`, sin corrección.** El método mide cada `θ` **desde el eslabón anterior**,
-  que es exactamente la convención relativa que §1 tuvo que deducir de una contradicción de la
-  documentación. Acá aparece impuesta por el método, y es la confirmación más limpia de esa
-  decisión.
-
-### Resultado
-
-| Comparación | Discrepancia máxima |
-|---|---|
-| Posición de la punta, 20 000 configuraciones al azar | 2,1 · 10⁻¹³ mm |
-| Orientación del último eslabón | 1,4 · 10⁻¹⁵ |
-| Posición del codo y de la muñeca | exacta a punto flotante |
-
-Que coincidan los **sistemas intermedios** importa más que la punta: la guarda de §5 no mira la
-punta sino el codo y la muñeca, de modo que verificarlos es verificar la guarda.
-
-El acuerdo no es casualidad. Con `d = 0` y `α = 0` cada fila se reduce a `Rot_z(θ_i)·T_x(a_i)`; al
-multiplicar tres de esas, los giros se suman y cada traslación sale rotada por los anteriores, así
-que el producto es la **suma de los eslabones como vectores con sus ángulos absolutos** — palabra
-por palabra la fórmula de §2. La fórmula geométrica no es un atajo: es el producto de matrices ya
-simplificado.
-
-### Qué aporta
-
-No cambia nada del firmware: las cuatro líneas de §2 dan lo mismo con cuatro senos y cuatro cosenos,
-contra tres productos de matrices 4×4. Lo que aporta es confianza, y la entrada natural de lo que
-viene: el jacobiano, si alguna vez se quisiera mandar velocidad de la punta en vez de velocidad de
-articulación ([ADR-005](ADR-005-joystick-como-velocidad)), y cualquier eje nuevo. Si a la muñeca se
-le agregara un giro sobre su propio eje —para rotar el vaso—, los ejes dejarían de ser paralelos, la
-descomposición en brazo plano más rotación **se rompe**, y el método pasaría de verificación a única
-forma razonable de escribir la cinemática. La tabla ya está: sería agregarle una fila.

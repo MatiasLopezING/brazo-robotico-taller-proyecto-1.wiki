@@ -5,7 +5,7 @@ Electrotecnia. Grupo N.º 3, 2.º cuatrimestre 2026. Docente a cargo: Malena Cre
 
 | Integrante | Legajo | Área principal |
 |---|---|---|
-| Matias Lopez | 02670/0 | dimensionamiento mecánico, transmisión, alimentación |
+| Matias Lopez | 02670/0 | dimensionamiento mecánico, transmisión, alimentación, pinza y cinemática |
 | Juan David Alvarez | 03100/2 | arquitectura de firmware y máquina de estados |
 | Ariana Magali Ariza | 02879/6 | circuito esquemático e interfaces eléctricas |
 | Lautaro Nahuel Lopes | 02978/9 | control de bajo nivel, ADC y PWM |
@@ -64,14 +64,15 @@ convertidor. Está documentada en [ADR-001](ADR-001-transmision-por-engranajes) 
 - **[Esquemático y pines](Esquematico-y-pines)** — el plano, el mapa de pines y el conexionado.
 - **[La pinza](Pinza)** — forma de la mordaza, geometría y por qué copiar el vaso no conviene.
 - **[Cinemática directa](Cinematica)** — dónde queda el vaso para cada juego de ángulos, qué
-  alcanza el brazo con los recorridos que dejó la transmisión, y por qué la base se achicó. Con el
-  anexo de Denavit-Hartenberg, que verifica el cálculo con el método sistemático.
+  alcanza el brazo con los recorridos que dejó la transmisión, y por qué la base se achicó.
+- **[Cinemática por Denavit-Hartenberg](Denavit-Hartenberg)** — la misma cadena con el método
+  sistemático: los cuatro parámetros, la tabla del brazo y qué verifica.
 - **[Firmware y control](Firmware-y-control)** — las cuatro capas, la máquina de estados y los
   requerimientos que el cálculo mecánico le impone al software.
 - **[Materiales](Materiales)** — la lista de materiales y de dónde sale cada valor.
 - **[Estado y pendientes](Estado-y-pendientes)** — entregas, ensayos por hacer e inconsistencias
   abiertas entre documentos.
-- **[Registro de decisiones](Registro-de-decisiones)** — los siete ADR del proyecto.
+- **[Registro de decisiones](Registro-de-decisiones)** — los diez ADR del proyecto.
 
 ## Fuentes
 

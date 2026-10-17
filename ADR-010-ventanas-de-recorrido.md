@@ -173,7 +173,9 @@ tarea.
 
 ## Referencias
 
-- `Cinematica_brazo.ipynb`, secciones 4 a 6.
+- `Cinematica_brazo.ipynb`, secciones 5 a 7.
+- [Cinemática por Denavit-Hartenberg](Denavit-Hartenberg) — verificación independiente de la
+  cadena con la que se barrieron las ventanas.
 - `Dimensionamiento_brazo.ipynb`, sección 6.3 — de dónde salen los 60° y los 120°.
 - Informe de Avance 1, requerimientos 3.1.4 y 3.3.8.
 

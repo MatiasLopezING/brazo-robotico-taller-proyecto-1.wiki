@@ -10,6 +10,7 @@
 - [Esquemático y pines](Esquematico-y-pines)
 - [La pinza](Pinza)
 - [Cinemática directa](Cinematica)
+- [Cinemática por Denavit-Hartenberg](Denavit-Hartenberg)
 - [Firmware y control](Firmware-y-control)
 
 **Proyecto**

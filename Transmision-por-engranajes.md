@@ -77,6 +77,10 @@ vez de 20:40 conserva 120° de recorrido en lugar de 90°.
 **El recorrido alcanza.** La muñeca debe cubrir los 60° del hombro más los 120° del codo, y dispone
 de 270°. Ese margen es el que absorbe el riesgo del supuesto de los 180° de barrido.
 
+Esos 180° son el peor caso. Con la ventana efectivamente adoptada
+([ADR-010](ADR-010-ventanas-de-recorrido)) la muñeca recorre **148°**, de −108° a +40°: los 60° y
+los 120° de esta tabla dicen *cuánto* barre cada eje, y es ADR-010 el que dice *desde dónde*.
+
 ### Los dientes
 
 El caso dimensionante no es el brazo trabajando sino **el servomotor trabado contra un obstáculo**.

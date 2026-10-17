@@ -64,5 +64,6 @@ cálculo con su fórmula.
 
 Un ADR es una **foto fechada**: deja escritas las cifras que se tenían el día de la decisión. Si
 un cálculo posterior las corrige, el ADR no se reescribe —se anota en su Historial y el número
-vigente queda en las páginas de diseño, que sí se mantienen al día. Eso ya pasó una vez: ADR-008
-corrigió el par de la pinza que ADR-001 y ADR-002 daban por bueno.
+vigente queda en las páginas de diseño, que sí se mantienen al día. Eso ya pasó tres veces: ADR-008
+corrigió el par de la pinza que ADR-001 y ADR-002 daban por bueno, ADR-009 redujo la caja que
+ADR-006 había dimensionado al revés, y ADR-010 corrigió la justificación de los 20 cm de ADR-003.

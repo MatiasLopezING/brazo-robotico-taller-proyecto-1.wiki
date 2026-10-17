@@ -20,7 +20,7 @@ está fijado por los cálculos, de modo que la elección del modelo comercial no
 | Cable de potencia | — | sección 1,5 mm² | unipolar flexible | 2 m | caída ≤ 3 % a 4,74 A |
 | Rodamientos y ejes | — | dos rodamientos y un eje por articulación transmitida | montaje sobre la estructura | 4 juegos | requerimiento de montaje: el brazo no cuelga del eje del servomotor |
 | Dedos y sectores de la pinza | — | PETG; sectores de módulo 1,5 mm y 30 dientes | impresión 3D | 4 piezas | [ADR-008](ADR-008-pinza-con-mordaza-en-v) |
-| Pastillas de agarre | — | TPU, 12 × 15 × 2 mm | lámina pegada a la mordaza | 4 | suben μ de 0,30 a 0,60 y acotan la presión |
+| Pastillas de agarre | — | TPU, 12 × 15 × 2 mm | lámina pegada a la mordaza | 4 | acotan la presión; μ queda dimensionado con 0,30, el valor del PETG, y lo que agregue el TPU —hasta 0,60— es margen, no hipótesis |
 | Ejes de la pinza | — | acero M4, 22 mm | con arandela y tope | 2 | alto de mordaza + soporte + tope |
 
 ## Lo que la lista todavía no incluye

@@ -97,7 +97,7 @@ Se adopta la **opción B**: hombro de **50° a 110°**, codo de **0° a 120°**.
 Se adopta además una **guarda de software** contra la colisión con la caja base:
 
 ```
-ningún punto del brazo con z < 100 mm puede tener r < 112 mm
+ningún punto del brazo con z < 100 mm puede tener r < 113 mm
 ```
 
 | | |
@@ -131,9 +131,10 @@ porque deja al brazo trabajando por debajo de la horizontal en buena parte del r
 muñeca se acerca a la caja y la guarda recorta más poses.
 
 Lo importante de esa colisión es *cómo* aparece: con el hombro y el codo **cada uno dentro de su
-rango**. La muñeca llega a 29 mm sobre la mesa, bien dentro del volumen de la caja. Es decir, los
-topes por eje son necesarios pero **no suficientes**, y eso no estaba identificado en ninguna parte
-del diseño. La guarda lo elimina con una sola condición, que el firmware evalúa en cada ciclo, y no
+ventana**: con el hombro a 110°, el codo a 88° y la muñeca a −108°, los tres en su límite legal, la
+muñeca queda a 35 mm de la mesa y 76 mm del eje, 65 mm por debajo de la tapa de la caja. Es decir,
+los topes por eje son necesarios pero **no suficientes** —el 7,8 % de las poses que los cuatro topes
+admiten choca igual— y eso no estaba identificado en ninguna parte del diseño. La guarda lo elimina con una sola condición, que el firmware evalúa en cada ciclo, y no
 cuesta espacio de trabajo útil porque todo lo que descarta está dentro de la caja o debajo de la
 mesa, mientras que la altura de trabajo es +70 mm.
 

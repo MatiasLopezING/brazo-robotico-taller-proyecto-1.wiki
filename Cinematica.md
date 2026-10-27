@@ -52,6 +52,9 @@ No hace falta Denavit-Hartenberg. Ese método existe para cadenas con ejes cruza
 donde la geometría a ojo se vuelve inmanejable; acá la estructura es paralela y perpendicular, la
 formulación geométrica es **exacta**, se audita a mano y el firmware la ejecuta sin librerías.
 
+La cinemática de **movimiento** —cómo se mueve la punta cuando se mueven las articulaciones, y
+dónde el brazo pierde autoridad— está en **[Jacobiano y singularidades](Jacobiano)**.
+
 Que no haga falta no es razón para no hacerlo: la cadena está armada igual con el método
 sistemático en **[Cinemática por Denavit-Hartenberg](Denavit-Hartenberg)**, que es la verificación
 más independiente de estas cuatro líneas —otra convención de ejes, otros ángulos, otro producto de
@@ -88,7 +91,7 @@ perdido, está en [ADR-009](ADR-009-base-reducida-con-lastre); de ahí la cinem�
 
 | | |
 |---|---|
-| Radio de esquina de la caja: el obstáculo | **112 mm**, contra 177 de la caja de 25 × 25 |
+| Radio de esquina de la caja: el obstáculo | **112,5 mm**, contra 177 de la caja de 25 × 25 |
 | Altura del hombro sobre la mesa | **190 mm**: 100 de caja + 90 de pedestal |
 
 ## 4. El espacio de trabajo real
@@ -123,20 +126,27 @@ radio**, el traslado lo hace la base, y el recorrido radial no es un requisito d
 
 ## 5. El brazo puede meterse en su propia base
 
-Con la ventana elegida hay poses en las que la **muñeca baja hasta 29 mm sobre la mesa**, bien dentro
-del volumen de la caja, con el hombro y el codo **cada uno dentro de su rango**. Los topes por eje
-son entonces **necesarios pero no suficientes**.
+Con la ventana elegida hay poses que **meten la muñeca dentro de la caja** con **los cuatro ejes
+dentro de su ventana**. La más profunda es hombro 110°, codo 88° y muñeca −108° —los tres en su
+límite legal—: deja la muñeca a 35 mm de la mesa y 76 mm del eje, o sea **65 mm por debajo de la tapa
+de la caja**. Los topes por eje son entonces **necesarios pero no suficientes**, y no es un caso de
+borde: respetando los cuatro topes, el **7,8 %** de las poses choca.
 
 La guarda es una sola condición:
 
 ```
-ningún punto del brazo con z < 100 mm puede tener r < 112 mm
+ningún punto del brazo con z < 100 mm puede tener r < 113 mm
 ```
 
 es decir, nada por debajo de la tapa puede estar más cerca del eje que el radio de esquina de la
-caja. Descarta el 14 % del espacio de articulaciones y **no cuesta espacio de trabajo útil**, porque
-lo que descarta está dentro de la caja o debajo de la mesa. En la práctica alcanza con vigilar la
-muñeca, que es el punto más bajo: el codo nunca baja de 149 mm.
+caja, 112,5 mm, redondeado hacia afuera para que el firmware trabaje con un entero y la guarda quede
+del lado conservador. Descarta el 14 % del espacio de articulaciones y **no cuesta espacio de trabajo
+útil**, porque lo que descarta está dentro de la caja. En la práctica alcanza con vigilar la muñeca,
+que es el punto más bajo: el codo nunca baja de 149 mm.
+
+Conviene no confundir dos números. Entre las poses que la guarda **sí** permite, el punto más bajo
+del brazo es la muñeca a 29 mm de la mesa, pero ahí está a 114 mm de radio, rozando la esquina de la
+caja por fuera. Lo que la guarda impide no es esa pose baja, sino las que entran.
 
 ## 6. Resultado
 
@@ -151,7 +161,7 @@ muñeca, que es el punto más bajo: el codo nunca baja de 149 mm.
 | Radio útil a la altura de agarre | de 198 a 289 mm |
 | Recorrido radial | 91 mm |
 | Alzada sobre el agarre en r = 250 mm | 103 mm |
-| Guarda contra la caja | ningún punto con `z < 100` puede tener `r < 112` |
+| Guarda contra la caja | ningún punto con `z < 100` puede tener `r < 113` |
 | Poses que pasan la guarda | 86 % |
 
 ## 7. Lo que esto le dice a la tarea

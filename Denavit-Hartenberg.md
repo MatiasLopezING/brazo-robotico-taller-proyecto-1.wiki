@@ -127,8 +127,9 @@ Lo que aporta es confianza, y la entrada natural de lo que viene:
 |---|---|
 | Cinemática inversa cerrada (dos eslabones iguales) | no |
 | Inversa por métodos numéricos | sí, piden la cadena en forma matricial |
-| Jacobiano, para mandar velocidad de la punta en vez de velocidad de articulación ([ADR-005](ADR-005-joystick-como-velocidad)) | sí, sale de derivar el producto |
+| Jacobiano, para mandar velocidad de la punta en vez de velocidad de articulación ([ADR-005](ADR-005-joystick-como-velocidad)) | sí, sale de derivar el producto — **hecho** en [Jacobiano y singularidades](Jacobiano) |
 | Agregar un eje que rompa el paralelismo | sí, es la única forma razonable |
+| Describir el brazo para otras herramientas (ROS 2, MoveIt, Gazebo, MATLAB) | sí: la tabla es lo que se traduce al [modelo URDF](Modelo-URDF) |
 
 El último caso es el que vale tener presente: si a la muñeca se le sumara un **giro sobre su propio
 eje** —para rotar el vaso, por ejemplo—, los ejes dejan de ser paralelos, la descomposición en brazo

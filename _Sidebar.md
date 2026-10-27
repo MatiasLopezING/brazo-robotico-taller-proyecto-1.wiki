@@ -11,6 +11,8 @@
 - [La pinza](Pinza)
 - [Cinemática directa](Cinematica)
 - [Cinemática por Denavit-Hartenberg](Denavit-Hartenberg)
+- [Jacobiano y singularidades](Jacobiano)
+- [Modelo URDF y ROS 2](Modelo-URDF)
 - [Firmware y control](Firmware-y-control)
 
 **Proyecto**

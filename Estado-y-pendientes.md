@@ -18,7 +18,7 @@ Actualizado al **17/10/2026**, sobre la rama `main` del repositorio.
 
 | Integrante | Área | Hecho hasta la fecha | Próximo | Horas |
 |---|---|---|---|---|
-| Matias Lopez | diseño mecánico | geometría, par por articulación, selección de servomotores, diseño de la pinza, cinemática directa y ventanas de recorrido | cinemática inversa, modelado 3D de las piezas, ensayos de carga y consumo | 20 |
+| Matias Lopez | diseño mecánico | geometría, par por articulación, selección de servomotores, diseño de la pinza, cinemática directa, ventanas de recorrido, jacobiano y singularidades, modelo URDF | cinemática inversa documentada, modelado 3D de las piezas, ensayos de carga y consumo | 20 |
 | Ariana Ariza | hardware electrónico | esquemático, dimensionamiento de fuente y desacople, etapa de potencia | rutado y fabricación del circuito impreso en el taller ATEI | 16 |
 | Lautaro Lopes | firmware de bajo nivel | controladores, generación de las cinco PWM, lectura del joystick por ADC, pulsadores | modelado 3D de piezas, pruebas de periféricos, integración con los controladores PWM | 12 |
 | Juan David Alvarez | lógica de control | máquina de estados, interpolación coordinada, rampas de velocidad, coordinación de la muñeca | implementación del software por capas, depuración, documentación técnica | 12 |

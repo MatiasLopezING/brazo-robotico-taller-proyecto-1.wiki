@@ -21,6 +21,7 @@ y se escribe uno nuevo que la reemplaza, con referencia cruzada entre los dos.
 | [008](ADR-008-pinza-con-mordaza-en-v) | Pinza de dedos pivotantes con mordaza en V de 120° | Aceptada | 2026-10-17 | pinza, firmware, materiales |
 | [009](ADR-009-base-reducida-con-lastre) | Reducir la caja base al mínimo y completar el vuelco con lastre | Aceptada | 2026-10-17 | mecánica, materiales, espacio de trabajo |
 | [010](ADR-010-ventanas-de-recorrido) | Ubicación de las ventanas de recorrido del hombro y del codo | Aceptada | 2026-10-17 | mecánica, firmware, montaje |
+| [011](ADR-011-cinematica-inversa-cerrada) | Cinemática inversa en forma cerrada, y rechazo de los puntos inalcanzables | Aceptada | 2026-10-27 | firmware, operación |
 
 ## Cómo se relacionan
 
@@ -51,7 +52,12 @@ ADR-009  base reducida con lastre
 
 ADR-010  ventanas de recorrido
    ├── ubica ─────► los 60° y 120° que ADR-001 dejó como cantidades
-   └── corrige ───► la justificación de los 200 mm de ADR-003
+   ├── corrige ───► la justificación de los 200 mm de ADR-003
+   └── deja ──────► una sola rama útil en la inversa de ADR-011
+
+ADR-011  cinemática inversa cerrada
+   ├── habilita ──► memorizar posiciones y automatizar la demostración
+   └── hereda ────► de ADR-004 la pinza horizontal, y de ADR-005 el rechazo en vez de saturar
 ```
 
 ## Formato

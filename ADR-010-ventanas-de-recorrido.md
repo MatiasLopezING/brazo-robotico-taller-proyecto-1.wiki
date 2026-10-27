@@ -185,3 +185,4 @@ tarea.
 | Fecha | Cambio | Autor |
 |---|---|---|
 | 2026-10-17 | Creación | Matias Lopez |
+| 2026-10-27 | [ADR-011](ADR-011-cinematica-inversa-cerrada) observa una consecuencia no prevista de esta ventana: al excluir `q3 < 0` deja una sola rama útil, de modo que la cinemática inversa es una función y el firmware no necesita elegir | Matias Lopez |

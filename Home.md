@@ -67,16 +67,20 @@ convertidor. Está documentada en [ADR-001](ADR-001-transmision-por-engranajes) 
   alcanza el brazo con los recorridos que dejó la transmisión, y por qué la base se achicó.
 - **[Cinemática por Denavit-Hartenberg](Denavit-Hartenberg)** — la misma cadena con el método
   sistemático: los cuatro parámetros, la tabla del brazo y qué verifica.
+- **[Cinemática inversa](Cinematica-inversa)** — dado un punto, qué ángulos: la solución cerrada,
+  por qué no hay que elegir rama y qué limita el espacio alcanzable.
 - **[Jacobiano y singularidades](Jacobiano)** — cómo se mueve la punta cuando se mueven las
   articulaciones, dónde el brazo pierde autoridad y la verificación con el toolbox de Corke.
 - **[Modelo URDF y ROS 2](Modelo-URDF)** — el brazo en el formato que lee la industria, para verlo
   y moverlo en RViz 2, y por qué ROS no va dentro del robot.
+- **[Control en ROS 2](Control-ROS2)** — el brazo expuesto como un manipulador industrial: ir a un
+  punto, memorizar poses y la demostración automatizada.
 - **[Firmware y control](Firmware-y-control)** — las cuatro capas, la máquina de estados y los
   requerimientos que el cálculo mecánico le impone al software.
 - **[Materiales](Materiales)** — la lista de materiales y de dónde sale cada valor.
 - **[Estado y pendientes](Estado-y-pendientes)** — entregas, ensayos por hacer e inconsistencias
   abiertas entre documentos.
-- **[Registro de decisiones](Registro-de-decisiones)** — los diez ADR del proyecto.
+- **[Registro de decisiones](Registro-de-decisiones)** — los once ADR del proyecto.
 
 ## Fuentes
 
@@ -89,8 +93,11 @@ cuaderno o al informe de donde sale.
 | [`Alimentacion_brazo.ipynb`](https://github.com/MatiasLopezING/brazo-robotico-taller-proyecto-1/blob/main/Alimentacion_brazo.ipynb) | consumo, fuente, cable, capacitor, fusible |
 | [`Pinza_brazo.ipynb`](https://github.com/MatiasLopezING/brazo-robotico-taller-proyecto-1/blob/main/Pinza_brazo.ipynb) | forma de mordaza, geometría y verificación de la pinza |
 | [`Cinematica_brazo.ipynb`](https://github.com/MatiasLopezING/brazo-robotico-taller-proyecto-1/blob/main/Cinematica_brazo.ipynb) | cinemática directa, base reducida y espacio de trabajo |
+| [`Cinematica_inversa_brazo.ipynb`](https://github.com/MatiasLopezING/brazo-robotico-taller-proyecto-1/blob/main/Cinematica_inversa_brazo.ipynb) | cinemática inversa cerrada, espacio alcanzable y redundancia |
 | [`Jacobiano_brazo.ipynb`](https://github.com/MatiasLopezING/brazo-robotico-taller-proyecto-1/blob/main/Jacobiano_brazo.ipynb) | jacobiano, singularidades y verificación con el toolbox de Corke |
 | [`ros2_ws/src/brazo_description/`](https://github.com/MatiasLopezING/brazo-robotico-taller-proyecto-1/tree/main/ros2_ws/src/brazo_description) | modelo URDF, lanzador de RViz 2 y verificación del modelo |
+| [`ros2_ws/src/brazo_control/`](https://github.com/MatiasLopezING/brazo-robotico-taller-proyecto-1/tree/main/ros2_ws/src/brazo_control) | control: trayectorias suaves, ir a un punto, memorizar poses y la demo |
+| [`ros2_ws/src/brazo_interfaces/`](https://github.com/MatiasLopezING/brazo-robotico-taller-proyecto-1/tree/main/ros2_ws/src/brazo_interfaces) | las acciones y servicios propios del brazo |
 | [`brazo_parametros.py`](https://github.com/MatiasLopezING/brazo-robotico-taller-proyecto-1/blob/main/brazo_parametros.py) | las cotas adoptadas: la única fuente de la que salen el URDF y el resto |
 | [`verifica_parametros.py`](https://github.com/MatiasLopezING/brazo-robotico-taller-proyecto-1/blob/main/verifica_parametros.py) | comprueba que ninguna copia de esas cotas haya quedado atrasada |
 | [`diseño_esquemático.ipynb`](https://github.com/MatiasLopezING/brazo-robotico-taller-proyecto-1/blob/main/dise%C3%B1o_esquem%C3%A1tico.ipynb) | criterio del esquemático y asignación de pines |

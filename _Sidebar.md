@@ -11,8 +11,10 @@
 - [La pinza](Pinza)
 - [Cinemática directa](Cinematica)
 - [Cinemática por Denavit-Hartenberg](Denavit-Hartenberg)
+- [Cinemática inversa](Cinematica-inversa)
 - [Jacobiano y singularidades](Jacobiano)
 - [Modelo URDF y ROS 2](Modelo-URDF)
+- [Control en ROS 2](Control-ROS2)
 - [Firmware y control](Firmware-y-control)
 
 **Proyecto**
@@ -33,3 +35,4 @@
 - [ADR-008 · Pinza con mordaza en V](ADR-008-pinza-con-mordaza-en-v)
 - [ADR-009 · Base reducida con lastre](ADR-009-base-reducida-con-lastre)
 - [ADR-010 · Ventanas de recorrido](ADR-010-ventanas-de-recorrido)
+- [ADR-011 · Cinemática inversa cerrada](ADR-011-cinematica-inversa-cerrada)

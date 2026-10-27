@@ -120,6 +120,11 @@ cumple, el dimensionamiento del brazo deja de ser válido.
 | Convención de ángulos | `q2` desde la vertical; `q3` y `q4` desde el eslabón anterior | [cinemática](Cinematica), §1; es la que impone la tabla de [Denavit-Hartenberg](Denavit-Hartenberg), que mide cada ángulo desde el eslabón anterior |
 | Tope de ángulo de cierre de la pinza | a calibrar con el vaso definitivo | el servomotor puede apretar 10 veces de más y abollar la pared ([pinza](Pinza), §5) |
 | Pinza abierta al arrancar | posición de reposo | si arranca cerrada, el primer movimiento es contra el vaso |
+| Inversa en forma cerrada, sin selección de rama | doce líneas, costo acotado, no puede no converger | la ventana del codo deja una sola rama útil ([ADR-011](ADR-011-cinematica-inversa-cerrada)); hay una implementación de referencia en [ROS 2](Control-ROS2) |
+| Punto inalcanzable: rechazar la orden con el motivo | el brazo se queda donde está, que siempre es una pose válida | el borde del espacio alcanzable es irregular y saturar no tiene significado físico claro ([inversa](Cinematica-inversa), §3) |
+| `α = 90°` obligatorio con el vaso tomado | si la pinza se inclina, el líquido se derrama | con la pinza vacía `α` es libre y conviene usar la que deja más margen a los topes |
+| Perfil suave por tramo, con velocidad y aceleración nulas en los extremos | polinomio de quinto orden, `s = 10τ³ − 15τ⁴ + 6τ⁵` | una interpolación lineal tiene aceleración infinita en los extremos y viola el supuesto cuasi-estático del dimensionamiento |
+| Tiempo mínimo por tramo: **1,1 s cada 200 mm** | `a = 5,77·Δ/T²` contra el tope de 0,98 m/s² | mantiene la aceleración de la punta dentro de lo que supone el cálculo de pares ([inversa](Cinematica-inversa), §8) |
 | No interpolar rectas en el espacio con el codo cerca de 0° | el movimiento sale a tirones | ahí el brazo es singular y la punta no responde en radio ([jacobiano](Jacobiano), §3) |
 | Mando por velocidad de articulación, nunca por velocidad de punta | evita invertir el jacobiano | con el codo estirado `J⁻¹` pide velocidad articular infinita ([jacobiano](Jacobiano), §4) |
 

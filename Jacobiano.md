@@ -63,7 +63,8 @@ det J = L1·L2·sen q3 = 14 400 · sen q3   [mm²]
 ```
 
 Se anula con el **codo estirado** (`q3 = 0°`) y con el codo plegado sobre sí mismo (`180°`, fuera de
-alcance). Que se anule significa que las dos columnas se vuelven paralelas: las dos articulaciones
+alcance). Es la **singularidad de codo** de la clasificación habitual: la configuración en la que el
+centro de la muñeca y los centros de rotación del hombro y del codo quedan alineados. Que se anule significa que las dos columnas se vuelven paralelas: las dos articulaciones
 empujan la punta en la misma dirección y **se pierde una dirección de movimiento**. Con el codo
 estirado el brazo puede subir y bajar la punta, pero no acercarla ni alejarla.
 
@@ -84,8 +85,10 @@ A la altura de agarre el codo trabaja entre **21° y 93°**, de modo que la pose
 de la pose más estirada que el brazo realmente adopta, y el determinante nunca baja del **37 %** de
 su máximo. La ventana toca la singularidad en su borde, pero el brazo no trabaja ahí.
 
-El número que vale mirar no es el determinante sino el **número de condición**, que dice cuánto más
-rígido es el brazo en una dirección que en la otra. En el extremo exterior vale 13: con la misma
+El número que vale mirar no es el determinante sino el **número de condición** —la relación entre el
+radio mayor y el menor del elipsoide de velocidad—, que dice cuánto más rígido es el brazo en una
+dirección que en la otra. El otro escalar habitual para lo mismo es la medida de manipulabilidad de
+Yoshikawa, proporcional al volumen del elipsoide, que para un jacobiano cuadrado es `|det J|`. En el extremo exterior vale 13: con la misma
 velocidad de articulación, la punta se mueve trece veces más rápido hacia arriba que hacia afuera.
 Eso explica algo que la cinemática directa había medido sin explicar: **por qué el recorrido radial
 útil se satura** al alejarse. No es que se acaben los grados, es que ahí los grados casi no mueven
@@ -136,9 +139,8 @@ donde el codo pierde autoridad sobre el radio.
 
 ## 6. Lo que falta
 
-1. **La cinemática inversa documentada.** Este cuaderno la usa como herramienta —resuelve el
-   triángulo isósceles— pero no analiza las dos ramas, codo arriba y codo abajo, ni el borde del
-   alcance.
+1. **La cinemática inversa**, que este cuaderno usaba sólo como herramienta, está documentada en
+   [su propia página](Cinematica-inversa), con las dos ramas y el borde del alcance.
 2. **Medir el cero de cada eje** al montar, que es lo que convierte estos ángulos en anchos de pulso.
 3. **Verificar la condición en el montaje real**: el 13 del extremo exterior se calculó sobre el
    modelo, y el juego de los engranajes lo va a empeorar.

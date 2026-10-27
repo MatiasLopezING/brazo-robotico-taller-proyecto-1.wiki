@@ -204,9 +204,9 @@ de la muñeca en cada ciclo.
 
 ## 9. Lo que falta
 
-1. **La cinemática inversa**, que es el paso siguiente: dado un punto, qué ángulos. Con dos
-   eslabones iguales tiene solución cerrada, y hay que elegir entre codo arriba y codo abajo según
-   cuál caiga dentro de la ventana.
+1. **La cinemática inversa** está resuelta en [su propia página](Cinematica-inversa): tiene
+   solución cerrada, y resultó que no hay que elegir entre codo arriba y codo abajo porque la
+   ventana del codo deja una sola rama útil.
 2. **Medir el cero de cada eje** al montar. Toda la cinemática está en ángulos de articulación; la
    correspondencia con el ancho de pulso sale del ensayo de barrido, todavía pendiente.
 3. **Verificar la ventana del hombro contra el montaje real**: acá está elegida sobre el modelo, y

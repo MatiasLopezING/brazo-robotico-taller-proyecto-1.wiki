@@ -2,6 +2,8 @@
 
 Fuente: [`ListaMateriales.pdf`](https://github.com/MatiasLopezING/brazo-robotico-taller-proyecto-1/blob/main/Informe_de_avance/ListaMateriales.pdf).
 
+## 1. Criterio y lista
+
 Criterio general: **componentes de adquisición en plaza local y de reposición sencilla**
 (requerimiento 3.3.10). Los componentes sin código de parte son genéricos: su valor eléctrico ya
 está fijado por los cálculos, de modo que la elección del modelo comercial no altera el diseño.
@@ -23,7 +25,7 @@ está fijado por los cálculos, de modo que la elección del modelo comercial no
 | Pastillas de agarre | — | TPU, 12 × 15 × 2 mm | lámina pegada a la mordaza | 4 | acotan la presión; μ queda dimensionado con 0,30, el valor del PETG, y lo que agregue el TPU —hasta 0,60— es margen, no hipótesis |
 | Ejes de la pinza | — | acero M4, 22 mm | con arandela y tope | 2 | alto de mordaza + soporte + tope |
 
-## Lo que la lista todavía no incluye
+## 2. Lo que la lista todavía no incluye
 
 La lista cubre los componentes comprados, pero el cálculo mecánico usa además materiales que
 conviene incorporar antes de la compra:
@@ -36,10 +38,8 @@ conviene incorporar antes de la compra:
   del bus.
 - **Resistencia de carga mínima** de 10 Ω / 10 W, por si la fuente ATX no arranca sin consumo.
 
-## Decisiones pendientes sobre materiales
+## 3. Decisiones pendientes
 
-| Decisión | Alternativas | Criterio |
-|---|---|---|
-| Recipiente definitivo | según el vaso que se consiga | debe pesar menos de 145 g con el líquido; se verifica en balanza antes de comprar el resto |
-| Modelos comerciales de los genéricos | según disponibilidad local | el valor eléctrico está fijado; solo resta elegir el modelo disponible |
-| Masa de la fuente | según la unidad que se consiga | define cuánto lastre de acero hay que agregar: con 1,2 kg hacen falta 6 mm de chapa, con 2,0 kg alcanzan 2 mm |
+Tres compras dependen de lo que se consiga: el recipiente definitivo, la masa de la fuente —que
+define el espesor de la chapa de lastre— y el modelo comercial de cada componente genérico. Los
+criterios con los que se resuelven están en [Estado y pendientes](Estado-y-pendientes), §5.

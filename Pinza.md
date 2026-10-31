@@ -157,7 +157,7 @@ par que exige la aceleración angular de la base, el margen es de ×228, de modo
 | Posición de reposo | pinza abierta | si arranca cerrada, el primer movimiento es contra el vaso |
 | Dos estados | abierta / cerrada | la comanda un pulsador, no un eje analógico |
 
-## 7. Lo que falta medir
+## 7. Lo que falta
 
 1. **El rozamiento real** entre la pastilla y el vaso definitivo: es el número del que todo depende
    y el único adoptado de tabla. Se mide inclinando una pastilla con el vaso apoyado hasta que

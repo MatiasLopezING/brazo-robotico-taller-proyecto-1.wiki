@@ -128,13 +128,13 @@ cumple, el dimensionamiento del brazo deja de ser válido.
 | No interpolar rectas en el espacio con el codo cerca de 0° | el movimiento sale a tirones | ahí el brazo es singular y la punta no responde en radio ([jacobiano](Jacobiano), §3) |
 | Mando por velocidad de articulación, nunca por velocidad de punta | evita invertir el jacobiano | con el codo estirado `J⁻¹` pide velocidad articular infinita ([jacobiano](Jacobiano), §4) |
 
-## 7. Lo que falta definir
+## 7. Lo que falta
 
-- **Qué temporizador genera el PWM.** El informe (5.1) menciona el `SCTimer`; el cuaderno de control
-  de bajo nivel documenta que `sapi_servo` usa los Timer 1, 2 y 3. Si se usa esa biblioteca, solo una
-  de las dos descripciones puede ser correcta.
-- **Los estados.** El requerimiento 3.2.4 pide como mínimo Inicialización, Reposo y Operación manual;
-  el diagrama implementado tiene Reposo, Procesamiento y Pinza. Hay que alinear uno de los dos.
+- **La interfaz con el usuario.** La parte 2 del enunciado la pide y todavía no está cubierta. El
+  canal ya existe y está documentado en [Enlace con la PC](Enlace-con-la-PC); lo que falta es qué se
+  manda por él.
 - **La calibración.** El centro real de cada joystick y la curva de ángulo contra ancho de pulso de
   cada servomotor salen del primer ensayo, y todavía no hay rutina de calibración definida.
-- **La interfaz con el usuario.** La parte 2 del enunciado la pide y todavía no está cubierta.
+- **Dos definiciones pendientes** —qué temporizador genera el PWM y qué estados implementa la
+  máquina— están abiertas como inconsistencias entre documentos en
+  [Estado y pendientes](Estado-y-pendientes), §6.

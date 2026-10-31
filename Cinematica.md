@@ -1,7 +1,10 @@
 # Cinemática directa
 
 Fuente: [`Cinematica_brazo.ipynb`](https://github.com/MatiasLopezING/brazo-robotico-taller-proyecto-1/blob/main/Cinematica_brazo.ipynb)
-· Decisiones: [ADR-009](ADR-009-base-reducida-con-lastre) y [ADR-010](ADR-010-ventanas-de-recorrido).
+· Decisiones: [ADR-009](ADR-009-base-reducida-con-lastre) y
+[ADR-010](ADR-010-ventanas-de-recorrido) · Páginas relacionadas:
+[Cinemática por Denavit-Hartenberg](Denavit-Hartenberg), [Cinemática inversa](Cinematica-inversa),
+[Jacobiano](Jacobiano).
 
 El dimensionamiento resolvió el **peor caso estático**: una sola pose, la de máximo esfuerzo. Esta
 página resuelve la pregunta complementaria, que es la que necesita el firmware: **dados los cuatro
@@ -102,12 +105,12 @@ con 60° y al codo con 120°, y **esos recorridos hay que ubicarlos**. La altura
 
 | Ventana del hombro | Radio útil a z = 70 | Recorrido radial | Alzada sobre el agarre en r = 250 |
 |---|---|---|---|
-| 35° a 95° | 198 a 255 mm | 58 mm | 296 mm |
-| 40° a 100° | 198 a 272 mm | 74 mm | 296 mm |
-| 45° a 105° | 198 a 282 mm | 84 mm | 116 mm |
-| **50° a 110°** | **198 a 289 mm** | **91 mm** | **103 mm** |
-| 55° a 115° | 198 a 292 mm | 94 mm | 90 mm |
-| 60° a 120° | 198 a 293 mm | 96 mm | 77 mm |
+| 35° a 95° | 198 a 254 mm | 56 mm | 292 mm |
+| 40° a 100° | 198 a 271 mm | 73 mm | 130 mm |
+| 45° a 105° | 198 a 282 mm | 83 mm | 116 mm |
+| **50° a 110°** | **198 a 288 mm** | **90 mm** | **102 mm** |
+| 55° a 115° | 198 a 291 mm | 93 mm | 89 mm |
+| 60° a 120° | 198 a 293 mm | 95 mm | 77 mm |
 
 El codo no cambia el resultado —probado de −45° a +30°, da lo mismo—, así que queda de **0° a
 120°**, con el cero en el codo estirado.
@@ -116,13 +119,13 @@ La ventana del hombro sí, y hay dos cosas que compiten: cuanto más baja, más 
 cuanto más alta, más radio cubre. Se adopta **50° a 110°**, que es el codo de la curva. El criterio
 con el que se eligió está en [ADR-010](ADR-010-ventanas-de-recorrido).
 
-El salto de alzada entre 40° y 45° no es un error de cálculo: la pose que levanta alto necesita
-`α23 > q2`, y eso deja de ser compatible con `q3 ≥ 0` cuando el hombro arranca por encima de unos
-40°.
+El salto de alzada entre 35° y 40° no es un error de cálculo, y lo fija la muñeca: la pose que
+levanta alto la deja justo en su tope de +40°, lo que obliga a `α23 = 50°`; con ese ángulo, llegar
+a r = 250 mm pide el hombro en 37,5°, y cualquier ventana que arranque más arriba pierde la pose.
 
-Vale una aclaración sobre cómo leer esos 91 mm. Si los dos puntos de la tarea están **al mismo
+Vale una aclaración sobre cómo leer esos 90 mm. Si los dos puntos de la tarea están **al mismo
 radio**, el traslado lo hace la base, y el recorrido radial no es un requisito de movimiento sino un
-**margen de tolerancia** para apoyar el vaso a mano. 91 mm de tolerancia es holgado.
+**margen de tolerancia** para apoyar el vaso a mano. 90 mm de tolerancia es holgado.
 
 ## 5. El brazo puede meterse en su propia base
 
@@ -158,9 +161,9 @@ caja por fuera. Lo que la guarda impide no es esa pose baja, sino las que entran
 | Ventana del codo | **0° a 120°** |
 | Recorrido de la muñeca | de −108° a +40°, 148° de los 270° disponibles |
 | Base | 360°, sin restricción |
-| Radio útil a la altura de agarre | de 198 a 289 mm |
-| Recorrido radial | 91 mm |
-| Alzada sobre el agarre en r = 250 mm | 103 mm |
+| Radio útil a la altura de agarre | de 198 a 288 mm |
+| Recorrido radial | 90 mm |
+| Alzada sobre el agarre en r = 250 mm | 102 mm |
 | Guarda contra la caja | ningún punto con `z < 100` puede tener `r < 113` |
 | Poses que pasan la guarda | 86 % |
 
@@ -168,7 +171,7 @@ caja por fuera. Lo que la guarda impide no es esa pose baja, sino las que entran
 
 [ADR-003](ADR-003-geometria-y-carga-de-diseno) justificó los eslabones de 12 cm diciendo que el
 brazo «deposita a unos 20 cm sin mover la base». Con los recorridos reales **eso no se cumple
-radialmente**: el recorrido radial disponible a la altura de agarre es de 91 mm, no de 200.
+radialmente**: el recorrido radial disponible a la altura de agarre es de 90 mm, no de 200.
 
 La tarea igual se cumple, por otro camino: **girando la base**. Dos puntos al mismo radio separados
 un ángulo φ quedan a `2·r·sen(φ/2)`.
@@ -177,7 +180,7 @@ un ángulo φ quedan a `2·r·sen(φ/2)`.
 |---|---|
 | 220 mm | 54° |
 | 250 mm | 47° |
-| 289 mm | 40° |
+| 288 mm | 41° |
 
 La base tiene 360°, así que sobra. El requerimiento 3.1.4 pide depositar «**sin desplazar la
 base**» —sin mover el robot de lugar— y eso se cumple; lo que hay que corregir es la justificación,
@@ -204,14 +207,8 @@ de la muñeca en cada ciclo.
 
 ## 9. Lo que falta
 
-1. **La cinemática inversa** está resuelta en [su propia página](Cinematica-inversa): tiene
-   solución cerrada, y resultó que no hay que elegir entre codo arriba y codo abajo porque la
-   ventana del codo deja una sola rama útil.
-2. **Medir el cero de cada eje** al montar. Toda la cinemática está en ángulos de articulación; la
-   correspondencia con el ancho de pulso sale del ensayo de barrido, todavía pendiente.
-3. **Verificar la ventana del hombro contra el montaje real**: acá está elegida sobre el modelo, y
-   el tope mecánico tiene que coincidir.
-4. **La interferencia del brazo consigo mismo**, que este cálculo no mira: sólo verifica contra la
-   caja y la mesa.
-5. **Pesar la fuente y medir la caja** una vez construida, para confirmar el criterio de vuelco con
-   el lastre y el radio de esquina que hace de obstáculo.
+1. **La interferencia del brazo consigo mismo**, que este cálculo no mira: sólo verifica contra la
+   caja y la mesa. La resuelve el [modelo URDF](Modelo-URDF) cuando tenga las mallas reales.
+2. **Tres mediciones sobre el prototipo**: el cero de cada eje, la ventana del hombro contra el tope
+   fabricado, y el peso de la fuente con la caja terminada. Están en
+   [Estado y pendientes](Estado-y-pendientes), §3.

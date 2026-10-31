@@ -203,10 +203,9 @@ menos de 1,1 segundos.
 
 ## 9. Lo que falta
 
-1. **La calibración del cero de cada eje**, que es lo que convierte estos ángulos en anchos de pulso
-   y lo que de verdad va a fijar la precisión.
-2. **La trayectoria completa de la tarea**, con el perfil de §8 aplicado tramo por tramo y
+1. **La trayectoria completa de la tarea**, con el perfil de §8 aplicado tramo por tramo y
    verificado contra el tope de velocidad de cada servomotor, que no son iguales entre sí.
-3. **Medir el juego de los engranajes**, que define cuánto vale realmente la precisión cerca del
-   borde exterior.
-4. **La interferencia del brazo consigo mismo**, pendiente del modelado 3D.
+2. **Dos mediciones sobre el prototipo**: el cero de cada eje, que es lo que convierte estos ángulos
+   en anchos de pulso y lo que de verdad va a fijar la precisión, y el juego de los engranajes, que
+   define cuánto vale esa precisión cerca del borde exterior. Están en
+   [Estado y pendientes](Estado-y-pendientes), §3.

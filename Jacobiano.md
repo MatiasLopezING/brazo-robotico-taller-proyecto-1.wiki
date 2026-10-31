@@ -1,8 +1,9 @@
 # Jacobiano y singularidades
 
 Fuente: [`Jacobiano_brazo.ipynb`](https://github.com/MatiasLopezING/brazo-robotico-taller-proyecto-1/blob/main/Jacobiano_brazo.ipynb)
-· Páginas relacionadas: [Cinemática directa](Cinematica) y
-[Cinemática por Denavit-Hartenberg](Denavit-Hartenberg).
+· Páginas relacionadas: [Cinemática directa](Cinematica),
+[Cinemática por Denavit-Hartenberg](Denavit-Hartenberg) y
+[Cinemática inversa](Cinematica-inversa).
 
 La [cinemática directa](Cinematica) contesta dónde queda el vaso para cada juego de ángulos. Esta
 página contesta la pregunta que sigue, que es la que necesita el mando: **cómo se mueve el vaso
@@ -139,10 +140,9 @@ donde el codo pierde autoridad sobre el radio.
 
 ## 6. Lo que falta
 
-1. **La cinemática inversa**, que este cuaderno usaba sólo como herramienta, está documentada en
-   [su propia página](Cinematica-inversa), con las dos ramas y el borde del alcance.
-2. **Medir el cero de cada eje** al montar, que es lo que convierte estos ángulos en anchos de pulso.
-3. **Verificar la condición en el montaje real**: el 13 del extremo exterior se calculó sobre el
+1. **Verificar la condición en el montaje real**: el 13 del extremo exterior se calculó sobre el
    modelo, y el juego de los engranajes lo va a empeorar.
-4. **El jacobiano con los cuatro ejes libres**, si alguna vez se quisiera mover la punta en una
+2. **El jacobiano con los cuatro ejes libres**, si alguna vez se quisiera mover la punta en una
    dirección arbitraria. Para esta tarea no hace falta.
+3. **El cero de cada eje**, que es lo que convierte estos ángulos en anchos de pulso, se mide sobre
+   el prototipo: [Estado y pendientes](Estado-y-pendientes), §3.

@@ -99,9 +99,9 @@ cinemática y el perfil están en módulos que no dependen de él:
 
 ## 7. Lo que falta
 
-1. **El puente al hardware**: un `hardware_interface` de `ros2_control` que hable con la EDU-CIAA por
-   puerto serie, o un nodo puente equivalente. Es lo único que hay que escribir para que todo esto
-   mueva el brazo real.
+1. **El puente al hardware**: un `hardware_interface` de `ros2_control`, o un nodo puente
+   equivalente, sobre el canal que documenta [Enlace con la PC](Enlace-con-la-PC). Es lo único que
+   hay que escribir para que todo esto mueva el brazo real.
 2. **La pinza**, que hoy se publica abierta y fija: abrir y cerrar es del firmware y acá haría falta
    un servicio más.
 3. **Encadenar tramos** en una sola trayectoria, para que la demostración no se detenga entre pasos.

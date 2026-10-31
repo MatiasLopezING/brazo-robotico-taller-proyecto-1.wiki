@@ -52,7 +52,7 @@ convertidor. Está documentada en [ADR-001](ADR-001-transmision-por-engranajes) 
 | Control | 3 ejes analógicos directos; la muñeca la calcula el firmware |
 | Pinza | dedos pivotantes con mordaza en V de 120°; toma de 50 a 65 mm |
 | Base | caja de 164 × 154 × 100 mm con la fuente y 6 mm de chapa de acero |
-| Espacio de trabajo | el vaso se toma de la mesa; radio útil de 198 a 289 mm, 103 mm de alzada |
+| Espacio de trabajo | el vaso se toma de la mesa; radio útil de 198 a 288 mm, 102 mm de alzada |
 
 ## Por dónde seguir
 
@@ -77,6 +77,8 @@ convertidor. Está documentada en [ADR-001](ADR-001-transmision-por-engranajes) 
   punto, memorizar poses y la demostración automatizada.
 - **[Firmware y control](Firmware-y-control)** — las cuatro capas, la máquina de estados y los
   requerimientos que el cálculo mecánico le impone al software.
+- **[Enlace con la PC](Enlace-con-la-PC)** — el puerto por el que la computadora le habla al
+  brazo: cuál es, qué habilita y qué queda por decidir.
 - **[Materiales](Materiales)** — la lista de materiales y de dónde sale cada valor.
 - **[Estado y pendientes](Estado-y-pendientes)** — entregas, ensayos por hacer e inconsistencias
   abiertas entre documentos.

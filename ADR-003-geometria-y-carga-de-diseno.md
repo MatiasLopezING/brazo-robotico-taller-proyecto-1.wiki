@@ -141,4 +141,4 @@ rediseñar. Si hiciera falta más alcance, el camino es la opción B de
 | Fecha | Cambio | Autor |
 |---|---|---|
 | 2026-10-02 | Creación, tras descartar la variante de brazo corto con resorte | Matias Lopez |
-| 2026-10-17 | [ADR-010](ADR-010-ventanas-de-recorrido) corrige la ventaja declarada en la opción B: los 200 mm de separación no salen de un recorrido radial —que es de 91 mm— sino de girar la base. La decisión de los 12 cm no cambia | Matias Lopez |
+| 2026-10-17 | [ADR-010](ADR-010-ventanas-de-recorrido) corrige la ventaja declarada en la opción B: los 200 mm de separación no salen de un recorrido radial —que es de 90 mm— sino de girar la base. La decisión de los 12 cm no cambia | Matias Lopez |

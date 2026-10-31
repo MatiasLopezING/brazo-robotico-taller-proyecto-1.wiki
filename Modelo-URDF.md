@@ -104,6 +104,6 @@ detrás de un planificador.
    modelado 3D se reemplazan las geometrías `<box>` por `<mesh>` y el modelo pasa a servir para
    **verificar interferencias**, que es el pendiente que ningún cálculo cinemático contestó.
 2. **Masas e inercias**, que son lo que habilita Gazebo y el cálculo dinámico.
-3. **`ros2_control` y un nodo puente por puerto serie**, si alguna vez se quiere mover el brazo real
-   desde ROS 2. El resto ya está: el [control en ROS 2](Control-ROS2) expone el brazo por la
-   interfaz estándar y lo único que falta debajo es el hardware.
+3. **`ros2_control` y el nodo puente**, si alguna vez se quiere mover el brazo real desde ROS 2.
+   El resto ya está: el [control en ROS 2](Control-ROS2) expone el brazo por la interfaz estándar
+   y el canal está en [Enlace con la PC](Enlace-con-la-PC).

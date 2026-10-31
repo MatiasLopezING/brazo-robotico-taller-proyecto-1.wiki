@@ -54,7 +54,7 @@ Cómo satisfacer el criterio de vuelco sin que la base se coma el espacio de tra
   **164 × 154 × 100 mm**. El radio baja, así que el criterio de vuelco pide más masa, y esa masa se
   agrega con una chapa de acero atornillada al piso de la caja.
 - **Ventajas**: el obstáculo baja de 177 a **112 mm de radio**, y el radio útil pasa de 31 a
-  **91 mm**. El vaso se apoya en la mesa, sin mobiliario auxiliar.
+  **90 mm**. El vaso se apoya en la mesa, sin mobiliario auxiliar.
 - **Desventajas**: hay que conseguir y mecanizar una chapa; la base queda más pesada y con menos
   huella, lo que la hace más sensible a un empujón lateral aunque cumpla el criterio.
 - **Evidencia**: con `R = 77 mm` —la semidimensión menor, que es el peor caso de vuelco— hacen falta
@@ -74,7 +74,7 @@ Cómo satisfacer el criterio de vuelco sin que la base se coma el espacio de tra
 
 | Criterio | A: caja 25 × 25 | B: plataformas | C: caja mínima | D: bajar pedestal |
 |---|---|---|---|---|
-| Radio útil a la altura de agarre | 31 mm | 121 mm | **91 mm** | 49 mm |
+| Radio útil a la altura de agarre | 31 mm | 121 mm | **90 mm** | 49 mm |
 | El vaso se apoya en | la mesa | una plataforma | **la mesa** | la mesa |
 | Piezas que agrega | ninguna | dos plataformas | **una chapa** | ninguna |
 | Toca la mecánica ya documentada | no | no | la caja | el soporte |
@@ -93,7 +93,7 @@ extremo liviano del rango de masas de una fuente ATX.
 | Radio de esquina (el obstáculo) | 112 mm |
 | Masa necesaria | 2,33 kg |
 | Lastre | chapa de acero de 164 × 154 × 6 mm, ≈ 1,2 kg |
-| Radio útil del brazo a la altura de agarre | 198 a 289 mm |
+| Radio útil del brazo a la altura de agarre | 198 a 288 mm |
 
 ## Rationale
 
@@ -117,7 +117,7 @@ pero conviene no apoyarse en el brazo durante la demostración.
 
 ## Implicaciones
 
-- **Positivas**: el radio útil se triplica, de 31 a 91 mm; el vaso se toma de la mesa sin mobiliario
+- **Positivas**: el radio útil se triplica, de 31 a 90 mm; el vaso se toma de la mesa sin mobiliario
   auxiliar; la caja usa menos filamento.
 - **Negativas**: hay que conseguir y cortar una chapa; el conjunto pesa entre 2,3 y 3,2 kg; la caja
   reducida deja menos lugar interior para el cableado y el fusible.
@@ -160,3 +160,4 @@ alcance.
 | Fecha | Cambio | Autor |
 |---|---|---|
 | 2026-10-17 | Creación | Matias Lopez |
+| 2026-10-31 | El recorrido radial de la opción adoptada pasa de 91 a **90 mm**: el barrido que lo produjo aceptaba poses a ±1 mm de la altura de agarre. La decisión no cambia | Matias Lopez |
